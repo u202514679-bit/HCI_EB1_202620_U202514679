@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Comunitario VerdeVida</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO: Inicio, Consultas, Datos, Progreso, Configuración -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span id="headerBrandTitle">🌱 Huerto VerdeVida</span>
+        <span class="brand-badge">60·30·10 Eco</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" onclick="showTab('inicio', this)">Inicio</button>
+        <button class="nav-btn" onclick="showTab('consultas', this)">Consultas</button>
+        <button class="nav-btn" onclick="showTab('datos', this)">Datos</button>
+        <button class="nav-btn" onclick="showTab('progreso', this)">Progreso</button>
+        <button class="nav-btn" onclick="showTab('configuracion', this)">Configuración</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         1. SECCIÓN INICIO
+         ====================================================================== -->
+    <section id="inicio" class="page-section active">
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag-brown">Datos de la Web</span>
+          <h2>Información del Huerto</h2>
+          <p><strong>Nombre:</strong> <span id="infoHuertoNombre">Huerto Comunitario VerdeVida</span></p>
+          <p><strong>Ubicación:</strong> Parcela Norte · Sector Los Álamos</p>
+          <p><strong>Superficie activa:</strong> 420 m² (18 bancales elevados)</p>
+          <p><strong>Contacto técnico:</strong> coordinacion@huertovida.org</p>
+        </div>
+
+        <div class="card-green">
+          <span class="tag-brown">Nuestro Propósito</span>
+          <h2>Cultivar Comunidad y Sostenibilidad</h2>
+          <p>Promovemos la agricultura urbana ecológica, el intercambio de semillas locales y el aprendizaje colaborativo entre vecinos para producir alimentos frescos, libres de químicos y con seguimiento transparente de cada cultivo.</p>
+        </div>
+      </div>
+
+      <!-- Pregunta si es nuevo + Guía rápida desplegable -->
+      <div class="new-user-box">
+        <div class="new-user-header">
+          <div>
+            <h3>¿Eres nuevo en el huerto o en la plataforma?</h3>
+            <p class="muted-text">Descubre cómo empezar a cuidar tu bancal en 4 pasos sencillos.</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-green" onclick="toggleQuickGuide(true)">Sí, soy nuevo (Ver guía)</button>
+            <button class="btn btn-outline" onclick="toggleQuickGuide(false)">Ya conozco el huerto</button>
+          </div>
+        </div>
+
+        <div id="quickGuide" class="quick-guide">
+          <div class="guide-step">
+            <strong>1. Elige tu planta</strong>
+            Selecciona abajo el cultivo que deseas sembrar para conocer su riego y luz.
+          </div>
+          <div class="guide-step">
+            <strong>2. Resuelve dudas</strong>
+            Usa la pestaña <em>Consultas</em> si ves hojas amarillas o plagas.
+          </div>
+          <div class="guide-step">
+            <strong>3. Registra cuidados</strong>
+            Anota cada riego o abono en <em>Datos</em> para alimentar el historial.
+          </div>
+          <div class="guide-step">
+            <strong>4. Revisa las barras</strong>
+            Observa cómo suben las barras de progreso con cada actividad registrada.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tipo de planta + Foto al lado + Cuidados abajo -->
+      <div class="card">
+        <span class="tag-brown">Ficha Botánica Interactiva</span>
+        <h2>Tipo de Planta y Cuidados del Jardín</h2>
+
+        <div class="plant-showcase">
+          <div>
+            <label for="plantSelector">Selecciona el tipo de planta:</label>
+            <select id="plantSelector" onchange="updatePlantInfo()">
+              <option value="tomate">Tomate Cherry (Solanum lycopersicum)</option>
+              <option value="lechuga">Lechuga Romana (Lactuca sativa)</option>
+              <option value="albahaca">Albahaca Dulce (Ocimum basilicum)</option>
+              <option value="zanahoria">Zanahoria Criolla (Daucus carota)</option>
+            </select>
+            <h3 id="plantTitle">Tomate Cherry</h3>
+            <p id="plantDesc" class="muted-text">Planta trepadora de fruto dulce y alta producción en climas templados. Requiere tutorado para mantener los frutos limpios y aireados.</p>
+          </div>
+
+          <div class="plant-photo-box">
+            <img id="plantImg" src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=700&q=80" alt="Planta seleccionada del huerto">
+            <p id="plantCaption" class="plant-caption">Vista del cultivo: Tomate Cherry saludable</p>
+          </div>
+        </div>
+
+        <!-- Cuidados abajo -->
+        <div class="care-grid">
+          <div class="care-item">
+            <span>💧 Riego recomendado</span>
+            <p id="careWater">Cada 2 días en la base, evitando mojar las hojas.</p>
+          </div>
+          <div class="care-item">
+            <span>☀️ Exposición solar</span>
+            <p id="careSun">Sol directo mínimo de 6 a 8 horas diarias.</p>
+          </div>
+          <div class="care-item">
+            <span>🌱 Sustrato y abono</span>
+            <p id="careSoil">Tierra suelta rica en humus de lombriz cada 15 días.</p>
+          </div>
+          <div class="care-item">
+            <span>✂️ Mantenimiento</span>
+            <p id="carePrune">Poda de chupones axilares y revisión preventiva de pulgón.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. SECCIÓN CONSULTAS + JUNTA DE VECINOS
+         ====================================================================== -->
+    <section id="consultas" class="page-section">
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag-brown">Diagnóstico Fitopatológico</span>
+          <h2>Consulta sobre tu Cultivo</h2>
+
+          <div id="consultaError" class="error-banner">
+            ⚠️ Faltan datos: Selecciona el tipo de planta y el tipo de problema.
+          </div>
+
+          <label for="consultaPlanta">Tipo de planta *</label>
+          <select id="consultaPlanta">
+            <option value="">-- Selecciona una planta --</option>
+            <option value="Tomate">Tomate</option>
+            <option value="Lechuga">Lechuga</option>
+            <option value="Albahaca">Albahaca</option>
+            <option value="Zanahoria">Zanahoria</option>
+          </select>
+
+          <label for="consultaProblema">Tipo de problema *</label>
+          <select id="consultaProblema">
+            <option value="">-- Selecciona el problema observado --</option>
+            <option value="hojas_amarillas">Hojas amarillas en la base</option>
+            <option value="plagas">Presencia de pulgón o mosca blanca</option>
+            <option value="crecimiento_lento">Crecimiento detenido o tallos débiles</option>
+            <option value="manchas_blancas">Manchas blancas tipo polvo (Oídio)</option>
+          </select>
+
+          <button class="btn btn-green" onclick="procesarConsulta()">Obtener Resultados y Sugerencias</button>
+        </div>
+
+        <div class="card-green">
+          <span class="tag-brown">Informe Técnico</span>
+          <h2>Resultados y Sugerencias</h2>
+          <div id="resultadoConsultaBox">
+            <p class="muted-text">Completa el formulario de la izquierda para visualizar el diagnóstico probable y las acciones ecológicas recomendadas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Junta de Vecinos abajo -->
+      <div class="card">
+        <div class="meeting-header">
+          <div>
+            <span class="tag-brown">Organización Comunitaria</span>
+            <h2 class="no-margin">Junta de Vecinos del Huerto</h2>
+          </div>
+          <div class="live-clock" id="liveClock">🕒 Hora actual: --:--:--</div>
+        </div>
+
+        <h3>Participantes confirmados</h3>
+        <div class="participants-list" id="participantsList">
+          <span class="participant-chip">👩🏽‍🌾 Elena Ríos (Coordinadora)</span>
+          <span class="participant-chip">👨🏻‍🌾 Carlos Mendoza</span>
+          <span class="participant-chip">👵🏼 Sra. Marta Gómez</span>
+          <span class="participant-chip">🧑🏽‍🌾 Diego Paredes</span>
+        </div>
+
+        <h3>Horarios disponibles para la próxima reunión</h3>
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SECCIÓN DATOS (Bitácora + Gráfica de Barras hacia arriba)
+         ====================================================================== -->
+    <section id="datos" class="page-section">
+      <div class="card-green">
+        <span class="tag-brown">Importancia del Seguimiento</span>
+        <h2>¿Por qué es necesario registrar los datos del huerto?</h2>
+        <p>Llevar una bitácora exacta con fechas, riegos, podas y fertilizaciones evita el exceso o falta de agua, permite identificar qué prácticas aceleran el rendimiento de cada bancal y permite visualizar el progreso acumulativo mediante barras ascendentes.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag-brown">Bitácora de Campo</span>
+          <h2>Registrar Nuevo Dato</h2>
+
+          <div id="datosError" class="error-banner">
+            ⚠️ Faltan datos: Todos los campos son obligatorios para guardar el registro.
+          </div>
+
+          <label for="datoFecha">Fecha del cuidado *</label>
+          <input type="date" id="datoFecha">
+
+          <label for="datoPlanta">Cultivo / Bancal *</label>
+          <input type="text" id="datoPlanta" placeholder="Ej. Bancal 2 - Tomates">
+
+          <label for="datoCuidado">Tipo de cuidado realizado *</label>
+          <select id="datoCuidado">
+            <option value="">-- Selecciona el cuidado --</option>
+            <option value="Riego profundo" data-pts="10">Riego profundo (+10% progreso)</option>
+            <option value="Abono orgánico" data-pts="15">Abono con humus de lombriz (+15% progreso)</option>
+            <option value="Poda y tutorado" data-pts="12">Poda y tutorado (+12% progreso)</option>
+            <option value="Control biológico" data-pts="10">Control preventivo de plagas (+10% progreso)</option>
+          </select>
+
+          <label for="datoResponsable">Responsable *</label>
+          <input type="text" id="datoResponsable" placeholder="Ej. Ana Torres">
+
+          <button class="btn btn-brown" onclick="agregarRegistroDato()">Guardar Dato y Subir Barra</button>
+        </div>
+
+        <div class="card">
+          <span class="tag-brown">Historial Reciente</span>
+          <h2>Registros del Huerto</h2>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Cultivo</th>
+                  <th>Tipo de Cuidado</th>
+                  <th>Responsable</th>
+                </tr>
+              </thead>
+              <tbody id="tablaDatosBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfica de Barras Verticales (Apuntando hacia arriba) -->
+      <div class="chart-wrapper">
+        <div class="chart-header-stats">
+          <div>
+            <span class="tag-brown">Indicador de Rendimiento</span>
+            <h2 class="no-margin">Gráfica de Barras de Progreso del Huerto</h2>
+          </div>
+          <div class="kpi-badge" id="kpiGrowth">📊 Progreso Actual: 82%</div>
+        </div>
+
+        <div class="bar-chart-area" id="barChartDatos">
+          <!-- Las barras verticales se generan dinámicamente aquí -->
+        </div>
+
+        <!-- Leyenda -->
+        <div class="chart-legend">
+          <div class="legend-item">
+            <span class="legend-bar-green"></span>
+            <span>Progreso en crecimiento ascendente (30% Verde claro)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-bar-brown"></span>
+            <span>Meta alcanzada / último registro destacado (10% Marrón claro)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-bar-white"></span>
+            <span>Fondo limpio de referencia (60% Blanco)</span>
+          </div>
+        </div>
+
+        <!-- Resumen -->
+        <div class="summary-box" id="chartSummary"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SECCIÓN PROGRESO
+         ====================================================================== -->
+    <section id="progreso" class="page-section">
+      <div class="card">
+        <span class="tag-brown">Panel de Evolución</span>
+        <h2>Progreso General de los Bancales</h2>
+        <p class="muted-text" style="margin-bottom: 1rem;">Visualización de barras verticales con el avance acumulado por fecha de intervención.</p>
+        <div id="progresoChartMirror"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SECCIÓN CONFIGURACIÓN
+         ====================================================================== -->
+    <section id="configuracion" class="page-section">
+      <div class="card" style="max-width: 650px;">
+        <span class="tag-brown">Preferencias del Sistema</span>
+        <h2>Configuración del Huerto</h2>
+
+        <div id="configError" class="error-banner">
+          ⚠️ Faltan datos: El nombre del huerto no puede quedar vacío.
+        </div>
+
+        <label for="cfgNombre">Nombre del huerto mostrado en portada</label>
+        <input type="text" id="cfgNombre" value="Huerto Comunitario VerdeVida">
+
+        <label for="cfgRiegoAlerta">Frecuencia de recordatorio de riego</label>
+        <select id="cfgRiegoAlerta">
+          <option value="diario">Cada 24 horas</option>
+          <option value="cada2" selected>Cada 48 horas (Recomendado)</option>
+          <option value="semanal">Dos veces por semana</option>
+        </select>
+
+        <button class="btn btn-green" onclick="guardarConfiguracion()">Guardar Cambios</button>
+        <p id="cfgSavedMsg" class="saved-msg">✅ Configuración actualizada correctamente.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
